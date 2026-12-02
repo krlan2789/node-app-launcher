@@ -9,6 +9,7 @@ import createExpressPrismaProject from './templates/express-prisma/command.js';
 import createNuxtPrimeTailwindFromGithub from './templates/nuxt-prime-tailwind/command.js';
 import createTurborepoElysiaNuxtFromGithub from './templates/turborepo-elysia-nuxt/command.js';
 import createTurborepoGinNuxtFromGithub from './templates/turborepo-gin-nuxt/command.js';
+import createNuxtTailwindVuetifyFromGithub from './templates/nuxt-tailwind-vuetify/command.js';
 
 async function init() {
     console.log(bold(cyan('\n🛠  LAN Project Launcher (Bun Edition)\n')));
@@ -62,6 +63,10 @@ async function init() {
                     value: { type: 'custom', id: 'nuxt-prime-tailwind' }
                 },
                 {
+                    title: 'Nuxt 4 + Tailwind 4 + Vuetify 4',
+                    value: { type: 'custom', id: 'nuxt-tailwind-vuetify' }
+                },
+                {
                     title: 'TEN (Turborepo + Elysia + Nuxt)',
                     value: { type: 'custom', id: 'turborepo-elysia-nuxt' }
                 },
@@ -106,6 +111,9 @@ async function init() {
                 break;
             case 'nuxt-prime-tailwind':
                 await createNuxtPrimeTailwindFromGithub(projectName, targetDir);
+                break;
+            case 'nuxt-tailwind-vuetify':
+                await createNuxtTailwindVuetifyFromGithub(projectName, targetDir);
                 break;
             case 'turborepo-elysia-nuxt':
                 await createTurborepoElysiaNuxtFromGithub(projectName, targetDir);
