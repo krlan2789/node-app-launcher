@@ -28,10 +28,15 @@ export default async function createTurborepoElysiaNuxtFromGithub(projectName, t
         spinner.succeed(green('2. Project personalized!'));
 
         // 3. Install dependencies
-        spinner.start(yellow('3. Installing dependencies with Bun...'));
+        spinner.start(yellow('3. Create .env file from .env.example...'));
+        await runCommand('cp', ['.env.example', '.env'], { cwd: targetDir, silent: true });
+        spinner.succeed(green('3. .env file created!'));
+        
+        // 4. Install dependencies
+        spinner.start(yellow('4. Installing dependencies with Bun...'));
         await runCommand('bun', ['install'], { cwd: targetDir, silent: true });
-        spinner.succeed(green('3. Dependencies installed!'));
-
+        spinner.succeed(green('4. Dependencies installed!'));
+        
         console.log(green(`\n✅ ${projectName} is ready using your GitHub template!`));
         console.log(blue(`\nNext steps:`));
         console.log(`  cd ${projectName}`);

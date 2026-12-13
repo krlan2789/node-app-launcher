@@ -1,6 +1,6 @@
 {
   "name": "node-app-launcher",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "module",
   "bin": {
     "node-app-launcher": "index.js"
@@ -16,6 +16,7 @@
     "cross-spawn": "^7.0.6",
     "fs-extra": "^11.1.1",
     "giget": "^3.2.0",
+    "jsonc-parser": "^3.3.1",
     "kolorist": "^1.8.0",
     "ora": "^9.3.0",
     "prompts": "^2.4.2"

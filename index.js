@@ -10,6 +10,8 @@ import createNuxtPrimeTailwindFromGithub from './templates/nuxt-prime-tailwind/c
 import createTurborepoElysiaNuxtFromGithub from './templates/turborepo-elysia-nuxt/command.js';
 import createTurborepoGinNuxtFromGithub from './templates/turborepo-gin-nuxt/command.js';
 import createNuxtTailwindVuetifyFromGithub from './templates/nuxt-tailwind-vuetify/command.js';
+import createAiGateway from './templates/ai-gateway/command.js';
+import { detectTurborepo } from './templates/common/turborepo.js';
 
 async function init() {
     console.log(bold(cyan('\n🛠  LAN Project Launcher (Bun Edition)\n')));
@@ -74,6 +76,10 @@ async function init() {
                     title: 'TGN (Turborepo + Gin + Nuxt)',
                     value: { type: 'custom', id: 'turborepo-gin-nuxt' }
                 },
+                {
+                    title: 'AI Gateway (add to current Turborepo)',
+                    value: { type: 'custom', id: 'ai-gateway' }
+                },
             ],
         }
     ]);
@@ -102,6 +108,34 @@ async function init() {
         });
     }
     else if (framework.type === 'custom') {
+        // The AI Gateway is added to an existing Turborepo: it needs its own
+        // detection and placement prompt, and never uses targetDir below.
+        if (framework.id === 'ai-gateway') {
+            const check = detectTurborepo(process.cwd());
+            if (!check.ok) {
+                console.log(red(`\n❌ AI Gateway requires an existing Turborepo: ${check.reason}\n`));
+                return;
+            }
+
+            const { placement } = await prompts({
+                type: 'select',
+                name: 'placement',
+                message: 'Where should the AI Gateway be installed?',
+                choices: [
+                    { title: 'apps/ — run it as a server', value: 'apps' },
+                    { title: 'packages/ — import the plugin', value: 'packages' },
+                ],
+            });
+
+            if (!placement) {
+                console.log('Operation cancelled');
+                return;
+            }
+
+            await createAiGateway(projectName, process.cwd(), placement);
+            return;
+        }
+
         switch (framework.id) {
             case 'express-amq':
                 await createExpressRabbitMQProject(projectName, targetDir);
